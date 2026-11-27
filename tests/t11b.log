@@ -1,0 +1,64 @@
+Chuong trinh Quan ly Van chuyen Kho hang (ShipmentPrj)
+-------------------------------------------------------
+Da nap 3 Warehouse tu 'warehouses.txt'.
+Da nap 4 Shipment tu 'shipments.txt'.
+
+========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========
+  1.  List all Warehouses
+  2.  Add a new Warehouse
+  3.  Search Warehouse by ID
+  4.  Update Warehouse
+  5.  Save Warehouses to warehouses.txt
+  6.  List all Shipments sorted by warehouseName
+  7.  Search Shipments by partial warehouseName
+  8.  Add a new Shipment
+  9.  Remove Shipment by ID
+ 10.  Update Shipment by ID
+ 11.  Save Shipments to shipments.txt
+ 12.  Warehouse statistics                (mo rong)
+ 13.  Search Shipment by trackingCode     (mo rong)
+  0.  Exit
+===========================================================
+Nhap lua chon (0-13): ID      Warehouse Name      Receiver          Tracking    Weight
+------------------------------------------------------------------
+S02     Central Hub         Tran Binh         TR10002     7.20
+S01     North Hub           Nguyen An         TR10001     12.50
+S03     South Hub           Le Chi            TR10003     18.00
+S04     South Hub           Test Nguoi        TR10004     20.50
+
+========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========
+  1.  List all Warehouses
+  2.  Add a new Warehouse
+  3.  Search Warehouse by ID
+  4.  Update Warehouse
+  5.  Save Warehouses to warehouses.txt
+  6.  List all Shipments sorted by warehouseName
+  7.  Search Shipments by partial warehouseName
+  8.  Add a new Shipment
+  9.  Remove Shipment by ID
+ 10.  Update Shipment by ID
+ 11.  Save Shipments to shipments.txt
+ 12.  Warehouse statistics                (mo rong)
+ 13.  Search Shipment by trackingCode     (mo rong)
+  0.  Exit
+===========================================================
+Nhap lua chon (0-13):   Nhap trackingCode can tim: S04     South Hub           Test Nguoi        TR10004     20.50
+Tim thay 1 Shipment.
+
+========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========
+  1.  List all Warehouses
+  2.  Add a new Warehouse
+  3.  Search Warehouse by ID
+  4.  Update Warehouse
+  5.  Save Warehouses to warehouses.txt
+  6.  List all Shipments sorted by warehouseName
+  7.  Search Shipments by partial warehouseName
+  8.  Add a new Shipment
+  9.  Remove Shipment by ID
+ 10.  Update Shipment by ID
+ 11.  Save Shipments to shipments.txt
+ 12.  Warehouse statistics                (mo rong)
+ 13.  Search Shipment by trackingCode     (mo rong)
+  0.  Exit
+===========================================================
+Nhap lua chon (0-13): Thoat chuong trinh. Du lieu chua Save se khong duoc ghi.

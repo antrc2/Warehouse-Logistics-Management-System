@@ -1,0 +1,5 @@
+# File thực thi (build lại bằng build.bat hoặc Dev-C++)
+*.exe
+
+# Thư mục chạy thử nghiệm tạm (dữ liệu bị thay đổi trong lúc test)
+tests/sandbox/

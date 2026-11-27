@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShipmentPrj UML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: một cột tài liệu — sơ đồ lớp là trung tâm, chú giải và bảng vai trò bên dưới.
+   Palette: trung tính lạnh nghiêng xanh thép + accent hổ phách (màu container kho vận). */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --fg: #1c2430;
+  --muted: #5b6675;
+  --accent: #b45309;
+  --accent-soft: #fdf1e0;
+  --line: #d9dee5;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c;
+    --surface: #1a2029;
+    --fg: #e6eaf0;
+    --muted: #9aa5b1;
+    --accent: #f5a623;
+    --accent-soft: #2a2317;
+    --line: #2c3540;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c;
+  --surface: #1a2029;
+  --fg: #e6eaf0;
+  --muted: #9aa5b1;
+  --accent: #f5a623;
+  --accent-soft: #2a2317;
+  --line: #2c3540;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+header .eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 6px;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(26px, 4vw, 36px); line-height: 1.15;
+  margin: 0 0 8px; text-wrap: balance;
+}
+header p.sub { margin: 0; color: var(--muted); max-width: 65ch; }
+h2 {
+  font-family: var(--font-display); font-weight: 500; font-size: 19px;
+  margin: 0 0 12px; text-wrap: balance;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 20px;
+}
+.diagram-scroll { overflow-x: auto; }
+.diagram-scroll pre.mermaid { margin: 0; min-width: 860px; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.legend .item {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; background: var(--surface); min-width: 0;
+}
+.legend svg { flex: none; color: var(--muted); }
+.legend .item div { min-width: 0; }
+.legend b { display: block; font-size: 13.5px; }
+.legend span { font-size: 12.5px; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.table-scroll { overflow-x: auto; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); font-weight: 600;
+}
+td.cls { font-family: var(--font-display); font-weight: 500; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.note {
+  background: var(--accent-soft); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 14px;
+}
+.note code, p code, td code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.92em; background: var(--accent-soft);
+  padding: 1px 5px; border-radius: 4px;
+}
+footer { color: var(--muted); font-size: 13px; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Bài tập lớn OOP · Topic 1 · Warehouse Logistics</p>
+    <h1>ShipmentPrj — UML Class Diagram</h1>
+    <p class="sub">Sơ đồ lớp của hệ thống quản lý vận chuyển kho hàng (C++17, một file
+    <code>ShipmentPrj.cpp</code>). Ký hiệu: <code>-</code> private, <code>+</code> public;
+    lớp trừu tượng in nghiêng với các hàm thuần ảo đánh dấu <code>*</code>.</p>
+  </header>
+
+  <section class="card">
+    <h2>Sơ đồ lớp</h2>
+    <div class="diagram-scroll">
+<pre class="mermaid">
+classDiagram
+    direction TB
+    class Entity {
+        &lt;&lt;abstract&gt;&gt;
+        +~Entity()
+        +toString()* string
+        +screenString()* string
+    }
+    class Warehouse {
+        -string warehouseID
+        -string warehouseName
+        -string address
+        -int capacity
+        +Warehouse()
+        +Warehouse(string, string, string, int)
+        +getters / setters
+        +toString() string
+        +screenString() string
+    }
+    class Shipment {
+        -string shipmentID
+        -Warehouse warehouse
+        -string receiverName
+        -string trackingCode
+        -double weight
+        +Shipment()
+        +Shipment(string, Warehouse, string, string, double)
+        +getters / setters
+        +toString() string
+        +screenString() string
+        +operator&lt;(const Shipment&amp;) bool
+    }
+    class Menu {
+        +getChoice~T~(vector~T~ options) int
+        +getChoiceRef~T~(vector~T~ options) T&amp;
+    }
+    class WarehouseList {
+        -vector~Warehouse~ warehouses
+        +WarehouseList()
+        +loadFromFile(string filename) bool
+        +saveToFile(string filename) bool
+        +searchID(string id) int
+        +getUserChoice() Warehouse
+        +addWarehouse() void
+        +updateWarehouse() bool
+        +listWarehouses() void
+    }
+    class ShipmentList {
+        -vector~Shipment~ shipments
+        -WarehouseList&amp; warehouseList
+        +ShipmentList(WarehouseList&amp;)
+        +loadFromFile(string filename) bool
+        +saveToFile(string filename) bool
+        +searchID(string id) int
+        +addShipment() void
+        +removeShipment() bool
+        +updateShipment() bool
+        +listShipments() void
+        +printBasedWarehouseName() void
+        +syncWarehouses(const WarehouseList&amp;) void
+        +searchByTrackingCode() void
+        +printStats() void
+    }
+    class ShipmentManager {
+        -WarehouseList warehouseList
+        -ShipmentList shipmentList
+        +ShipmentManager()
+        +printMenu() void
+        +run() int
+    }
+    Entity <|-- Warehouse : kế thừa
+    Entity <|-- Shipment : kế thừa
+    Shipment --> Warehouse : belongs to (1..1)
+    WarehouseList o-- Warehouse : warehouses (0..*)
+    ShipmentList o-- Shipment : shipments (0..*)
+    ShipmentList --> WarehouseList : tham chiếu
+    ShipmentManager ..> Menu : sử dụng
+    ShipmentManager ..> WarehouseList : sử dụng
+    ShipmentManager ..> ShipmentList : sử dụng
+    note for ShipmentManager "main(): int đặt console UTF-8,\ntạo ShipmentManager và gọi run().\nNạp warehouses.txt trước shipments.txt."
+</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Chú giải quan hệ</h2>
+    <div class="legend">
+      <div class="item">
+        <svg width="56" height="16" viewBox="0 0 56 16" aria-hidden="true"><line x1="0" y1="8" x2="42" y2="8" stroke="currentColor" stroke-width="1.5"/><path d="M42 2 L54 8 L42 14 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><b>Inheritance (kế thừa)</b><span>Warehouse, Shipment kế thừa lớp trừu tượng Entity</span></div>
+      </div>
+      <div class="item">
+        <svg width="56" height="16" viewBox="0 0 56 16" aria-hidden="true"><line x1="0" y1="8" x2="46" y2="8" stroke="currentColor" stroke-width="1.5"/><path d="M44 2 L54 8 L44 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><b>Association (liên kết)</b><span>Mỗi Shipment thuộc đúng một Warehouse</span></div>
+      </div>
+      <div class="item">
+        <svg width="56" height="16" viewBox="0 0 56 16" aria-hidden="true"><path d="M2 8 L10 3 L18 8 L10 13 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="18" y1="8" x2="54" y2="8" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><b>Aggregation (tập hợp)</b><span>List quản lý vector các bản ghi (0..*)</span></div>
+      </div>
+      <div class="item">
+        <svg width="56" height="16" viewBox="0 0 56 16" aria-hidden="true"><line x1="0" y1="8" x2="46" y2="8" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M44 2 L54 8 L44 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div><b>Dependency (phụ thuộc)</b><span>ShipmentManager sử dụng Menu và hai danh sách</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Vai trò từng lớp</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Lớp</th><th>Vai trò trong chương trình</th></tr></thead>
+        <tbody>
+          <tr><td class="cls">Entity</td><td>Lớp trừu tượng (abstraction): quy định mọi bản ghi phải có <code>toString()</code> (ghi file) và <code>screenString()</code> (hiển thị). Thể hiện polymorphism qua hàm <code>printEntity(const Entity&amp;)</code>.</td></tr>
+          <tr><td class="cls">Warehouse</td><td>Thông tin một kho hàng. Đóng gói (encapsulation) 4 attribute private; setter kiểm tra ràng buộc: ID/tên/địa chỉ khác rỗng, capacity &gt; 0.</td></tr>
+          <tr><td class="cls">Shipment</td><td>Một vận đơn thuộc về một Warehouse. Cài đặt <code>operator&lt;</code> để <code>std::sort</code> xếp theo warehouseName rồi shipmentID; weight ≥ 0.</td></tr>
+          <tr><td class="cls">Menu</td><td>Template tiện ích: <code>getChoice&lt;T&gt;</code> in menu đánh số và nhập lựa chọn an toàn (trả chỉ số), <code>getChoiceRef&lt;T&gt;</code> trả tham chiếu phần tử được chọn.</td></tr>
+          <tr><td class="cls">WarehouseList</td><td>Quản lý <code>vector&lt;Warehouse&gt;</code>; đọc/ghi <code>warehouses.txt</code> (fstream, RAII); <code>searchID</code> trả vị trí hoặc −1; thêm/sửa có kiểm tra trùng và hợp lệ.</td></tr>
+          <tr><td class="cls">ShipmentList</td><td>Quản lý <code>vector&lt;Shipment&gt;</code>; giữ tham chiếu WarehouseList để kiểm tra tham chiếu kho; đọc/ghi <code>shipments.txt</code>; sắp xếp, tìm theo tên kho/trackingCode, thống kê, đồng bộ kho sau khi sửa.</td></tr>
+          <tr><td class="cls">ShipmentManager</td><td>Điều phối: nạp warehouses.txt trước shipments.txt, chạy vòng lặp menu 0–13; Exit không tự ghi đè dữ liệu. <code>main()</code> tạo đối tượng này và gọi <code>run()</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>Mở rộng so với đề:</b> lớp trừu tượng <code>Entity</code> (inheritance + polymorphism),
+    kiểm tra sức chứa kho khi thêm/sửa vận đơn, thống kê theo kho (menu 12) và tìm theo
+    trackingCode (menu 13). File <code>docs/UML.drawio</code> là bản vẽ cùng nội dung,
+    mở và chỉnh sửa được bằng draw.io / diagrams.net.
+  </div>
+
+  <footer>ShipmentPrj · C++17 · Dev-C++ (TDM-GCC-64 g++ 9.2.0) · Dữ liệu tab-separated: warehouses.txt, shipments.txt</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+// Render sơ đồ Mermaid khi mở file trực tiếp trong trình duyệt.
+// Chọn theme theo giao diện sáng/tối của hệ điều hành.
+(function () {
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+})();
+</script>
+</body>
+</html>

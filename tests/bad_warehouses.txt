@@ -1,0 +1,6 @@
+W01	North Hub	Hanoi	1000
+W02	Central Hub	Da Nang
+W03		HCMC	1500
+W04	South Hub	HCMC	abc
+W01	Dup Hub	Hanoi	100
+W05	West Hub	Can Tho	600
