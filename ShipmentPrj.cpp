@@ -399,8 +399,8 @@ class WarehouseList {
 				cout << "Danh sach Warehouse rong.\n";
 				return;
 			}
-			cout << left << setw(8) << "ID" << setw(20) << "Warehouse Name"
-			     << setw(16) << "Address" << setw(10) << "Capacity" << "\n";
+			cout << left << setw(8) << "ID" << setw(20) << "Ten kho"
+			     << setw(16) << "Dia chi" << setw(10) << "Suc chua" << "\n";
 			cout << "------------------------------------------------------\n";
 			for (int i = 0; i < (int)warehouses.size(); i++) {
 				printEntity(warehouses[i]);
@@ -546,8 +546,9 @@ class ShipmentList {
 			}
 			vector temp = shipments;
 			sort(temp.begin(), temp.end(), compareShipment);
-			cout << left << setw(8) << "ID" << setw(20) << "Warehouse Name"
-			     << setw(18) << "Receiver" << setw(12) << "Tracking" << "Weight" << "\n";
+			cout << left << setw(8) << "ID" << setw(20) << "Ten kho"
+			     << setw(18) << "Nguoi nhan" << setw(12) << "Ma theo doi"
+			     << "Khoi luong" << "\n";
 			cout << "------------------------------------------------------------------\n";
 			for (int i = 0; i < (int)temp.size(); i++) {
 				printEntity(temp[i]);
@@ -556,8 +557,9 @@ class ShipmentList {
 //tìm vận đơn theo tên kho (tìm gần đúng)
 		void printBasedWarehouseName() const {
 			string key = toLower(inputNonEmpty("  Nhap ten kho can tim: "));
-			cout << left << setw(8) << "ID" << setw(20) << "Warehouse Name"
-			     << setw(18) << "Receiver" << setw(12) << "Tracking" << "Weight" << "\n";
+			cout << left << setw(8) << "ID" << setw(20) << "Ten kho"
+			     << setw(18) << "Nguoi nhan" << setw(12) << "Ma theo doi"
+			     << "Khoi luong" << "\n";
 			cout << "------------------------------------------------------------------\n";
 			int cnt = 0;
 			for (int i = 0; i < (int)shipments.size(); i++) {
@@ -649,6 +651,18 @@ class ShipmentList {
 			cout << "Cap nhat xong!\n";
 			return true;
 		}
+//cảnh báo nếu có kho bị vượt sức chứa (vd sau khi sửa capacity xuống quá thấp)
+		void checkCapacityWarnings() const {
+			vector whs = warehouseList.getWarehouses();
+			for (int i = 0; i < (int)whs.size(); i++) {
+				double total = totalWeightFor(whs[i].getWarehouseID());
+				if (total > whs[i].getCapacity()) {
+					cout << "[Canh bao] Kho " << whs[i].getWarehouseID()
+					     << " dang vuot suc chua (" << total << " > "
+					     << whs[i].getCapacity() << ")!\n";
+				}
+			}
+		}
 //cập nhật lại thông tin kho bên trong vận đơn khi kho bị sửa
 		void syncWarehouses(const WarehouseList& wl) {
 			vector listWh = wl.getWarehouses();
@@ -678,9 +692,9 @@ class ShipmentList {
 				cout << "Chua co kho nao.\n";
 				return;
 			}
-			cout << left << setw(8) << "ID" << setw(20) << "Warehouse Name"
-			     << setw(12) << "Shipments" << setw(14) << "Total Weight"
-			     << setw(12) << "Capacity" << "% Full" << "\n";
+			cout << left << setw(8) << "ID" << setw(20) << "Ten kho"
+			     << setw(12) << "So van don" << setw(18) << "Tong khoi luong"
+			     << setw(12) << "Suc chua" << "% day" << "\n";
 			cout << "------------------------------------------------------------------------\n";
 			for (int i = 0; i < (int)whs.size(); i++) {
 				int cnt = 0;
@@ -694,7 +708,7 @@ class ShipmentList {
 				cout << left << setw(8) << whs[i].getWarehouseID()
 				     << setw(20) << whs[i].getWarehouseName()
 				     << setw(12) << cnt
-				     << setw(14) << fixed << setprecision(2) << sum
+				     << setw(18) << fixed << setprecision(2) << sum
 				     << setw(12) << whs[i].getCapacity()
 				     << fixed << setprecision(1) << percent << "%\n";
 			}
@@ -708,21 +722,21 @@ class ShipmentManager {
 	public:
 		ShipmentManager() : shipmentList(warehouseList) {}
 		void printMenu() const {
-			cout << "\n========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========\n";
-			cout << "  1.  List all Warehouses\n";
-			cout << "  2.  Add a new Warehouse\n";
-			cout << "  3.  Search Warehouse by ID\n";
-			cout << "  4.  Update Warehouse\n";
-			cout << "  5.  Save Warehouses to warehouses.txt\n";
-			cout << "  6.  List all Shipments sorted by warehouseName\n";
-			cout << "  7.  Search Shipments by partial warehouseName\n";
-			cout << "  8.  Add a new Shipment\n";
-			cout << "  9.  Remove Shipment by ID\n";
-			cout << " 10.  Update Shipment by ID\n";
-			cout << " 11.  Save Shipments to shipments.txt\n";
-			cout << " 12.  Warehouse statistics (mo rong)\n";
-			cout << " 13.  Search Shipment by trackingCode (mo rong)\n";
-			cout << "  0.  Exit\n";
+			cout << "\n========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========\n";
+			cout << "  1.  Liet ke danh sach kho hang\n";
+			cout << "  2.  Them kho hang moi\n";
+			cout << "  3.  Tim kho hang theo ID\n";
+			cout << "  4.  Cap nhat kho hang\n";
+			cout << "  5.  Luu kho hang vao warehouses.txt\n";
+			cout << "  6.  Liet ke van don theo ten kho\n";
+			cout << "  7.  Tim van don theo ten kho (gan dung)\n";
+			cout << "  8.  Them van don moi\n";
+			cout << "  9.  Xoa van don theo ID\n";
+			cout << " 10.  Cap nhat van don theo ID\n";
+			cout << " 11.  Luu van don vao shipments.txt\n";
+			cout << " 12.  Thong ke theo tung kho (mo rong)\n";
+			cout << " 13.  Tim van don theo trackingCode (mo rong)\n";
+			cout << "  0.  Thoat chuong trinh\n";
 			cout << "===========================================================\n";
 		}
 		void run() {
@@ -748,6 +762,7 @@ class ShipmentManager {
 					case 4:
 						if (warehouseList.updateWarehouse()) {
 							shipmentList.syncWarehouses(warehouseList);
+							shipmentList.checkCapacityWarnings();
 						}
 						break;
 					case 5:

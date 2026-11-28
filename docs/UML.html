@@ -153,11 +153,12 @@ classDiagram
         +getters / setters
         +toString() string
         +screenString() string
-        +operator&lt;(const Shipment&amp;) bool
     }
+    note for Shipment "compareShipment(a, b): bool — hàm tự do ngoài lớp, dùng cho std::sort"
     class Menu {
-        +getChoice~T~(vector~T~ options) int
-        +getChoiceRef~T~(vector~T~ options) T&amp;
+        +getChoice(vector~string~ options) int
+        +getChoice(vector~Warehouse~ options) int
+        +getChoiceRef(vector~Warehouse~&amp; options) Warehouse&amp;
     }
     class WarehouseList {
         -vector~Warehouse~ warehouses
@@ -180,9 +181,10 @@ classDiagram
         +addShipment() void
         +removeShipment() bool
         +updateShipment() bool
-        +listShipments() void
+        +listShipments() void std::sort+compareShipment
         +printBasedWarehouseName() void
         +syncWarehouses(const WarehouseList&amp;) void
+        +checkCapacityWarnings() void
         +searchByTrackingCode() void
         +printStats() void
     }

@@ -1,58 +1,56 @@
-Chuong trinh Quan ly Van chuyen Kho hang (ShipmentPrj)
--------------------------------------------------------
-[Canh bao] Khong tim thay file 'warehouses.txt'. Danh muc Warehouse bat dau rong.
-[Canh bao] Khong tim thay file 'shipments.txt'. Danh sach Shipment bat dau rong.
+[Canh bao] Khong mo duoc file warehouses.txt
+[Canh bao] Khong mo duoc file shipments.txt
 
-========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========
-  1.  List all Warehouses
-  2.  Add a new Warehouse
-  3.  Search Warehouse by ID
-  4.  Update Warehouse
-  5.  Save Warehouses to warehouses.txt
-  6.  List all Shipments sorted by warehouseName
-  7.  Search Shipments by partial warehouseName
-  8.  Add a new Shipment
-  9.  Remove Shipment by ID
- 10.  Update Shipment by ID
- 11.  Save Shipments to shipments.txt
- 12.  Warehouse statistics                (mo rong)
- 13.  Search Shipment by trackingCode     (mo rong)
-  0.  Exit
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
 ===========================================================
-Nhap lua chon (0-13): Danh muc Warehouse dang rong.
+Nhap lua chon (0-13): Danh sach Warehouse rong.
 
-========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========
-  1.  List all Warehouses
-  2.  Add a new Warehouse
-  3.  Search Warehouse by ID
-  4.  Update Warehouse
-  5.  Save Warehouses to warehouses.txt
-  6.  List all Shipments sorted by warehouseName
-  7.  Search Shipments by partial warehouseName
-  8.  Add a new Shipment
-  9.  Remove Shipment by ID
- 10.  Update Shipment by ID
- 11.  Save Shipments to shipments.txt
- 12.  Warehouse statistics                (mo rong)
- 13.  Search Shipment by trackingCode     (mo rong)
-  0.  Exit
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
 ===========================================================
-Nhap lua chon (0-13): Danh sach Shipment dang rong.
+Nhap lua chon (0-13): Danh sach Shipment rong.
 
-========== WAREHOUSE LOGISTICS MANAGEMENT SYSTEM ==========
-  1.  List all Warehouses
-  2.  Add a new Warehouse
-  3.  Search Warehouse by ID
-  4.  Update Warehouse
-  5.  Save Warehouses to warehouses.txt
-  6.  List all Shipments sorted by warehouseName
-  7.  Search Shipments by partial warehouseName
-  8.  Add a new Shipment
-  9.  Remove Shipment by ID
- 10.  Update Shipment by ID
- 11.  Save Shipments to shipments.txt
- 12.  Warehouse statistics                (mo rong)
- 13.  Search Shipment by trackingCode     (mo rong)
-  0.  Exit
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
 ===========================================================
-Nhap lua chon (0-13): Thoat chuong trinh. Du lieu chua Save se khong duoc ghi.
+Nhap lua chon (0-13): Thoat chuong trinh.

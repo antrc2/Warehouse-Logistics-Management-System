@@ -91,19 +91,22 @@
         <mxCell id="sh10" value="+ screenString(): string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="shipment">
           <mxGeometry y="268" width="420" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="sh11" value="+ operator&lt;(const Shipment&amp;): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="shipment">
+        <mxCell id="sh11" value="+ compareShipment(a, b): bool  (hàm tự do, dùng cho std::sort)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="shipment">
           <mxGeometry y="294" width="420" height="26" as="geometry" />
         </mxCell>
 
         <!-- ==================== MENU (template) ==================== -->
         <mxCell id="menu" value="Menu «template»" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="1280" y="40" width="360" height="86" as="geometry" />
+          <mxGeometry x="1280" y="40" width="440" height="104" as="geometry" />
         </mxCell>
-        <mxCell id="me1" value="+ getChoice&lt;T&gt;(options: vector&lt;T&gt;): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="menu">
-          <mxGeometry y="26" width="360" height="30" as="geometry" />
+        <mxCell id="me1" value="+ getChoice(options: vector&lt;string&gt;): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="menu">
+          <mxGeometry y="26" width="440" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="me2" value="+ getChoiceRef&lt;T&gt;(options: vector&lt;T&gt;): T&amp;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="menu">
-          <mxGeometry y="56" width="360" height="30" as="geometry" />
+        <mxCell id="me2" value="+ getChoice(options: vector&lt;Warehouse&gt;): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="menu">
+          <mxGeometry y="52" width="440" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="me3" value="+ getChoiceRef(options: vector&lt;Warehouse&gt;&amp;): Warehouse&amp;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="menu">
+          <mxGeometry y="78" width="440" height="26" as="geometry" />
         </mxCell>
 
         <!-- ==================== WAREHOUSELIST ==================== -->
@@ -143,7 +146,7 @@
 
         <!-- ==================== SHIPMENTLIST ==================== -->
         <mxCell id="slist" value="ShipmentList" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
-          <mxGeometry x="820" y="620" width="440" height="398" as="geometry" />
+          <mxGeometry x="820" y="620" width="440" height="424" as="geometry" />
         </mxCell>
         <mxCell id="sl1" value="- shipments: vector&lt;Shipment&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
           <mxGeometry y="26" width="440" height="26" as="geometry" />
@@ -175,7 +178,7 @@
         <mxCell id="sl9" value="+ updateShipment(): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
           <mxGeometry y="242" width="440" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="sl10" value="+ listShipments(): void  (std::sort + operator&lt;)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
+        <mxCell id="sl10" value="+ listShipments(): void  (std::sort + compareShipment)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
           <mxGeometry y="268" width="440" height="26" as="geometry" />
         </mxCell>
         <mxCell id="sl11" value="+ printBasedWarehouseName(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
@@ -189,6 +192,9 @@
         </mxCell>
         <mxCell id="sl14" value="+ printStats(): void  (mở rộng)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
           <mxGeometry y="372" width="440" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sl15" value="+ checkCapacityWarnings(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;html=1;" vertex="1" parent="slist">
+          <mxGeometry y="398" width="440" height="26" as="geometry" />
         </mxCell>
 
         <!-- ==================== SHIPMENTMANAGER ==================== -->

@@ -1,0 +1,86 @@
+Da doc 3 Warehouse (bo qua 0 dong loi).
+Da doc 3 Shipment (bo qua 0 dong loi).
+
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
+===========================================================
+Nhap lua chon (0-13): --- Sua Warehouse ---
+  Nhap ID kho can sua: Hien tai: W01     North Hub           Hanoi           1000      
+(Nhan Enter de bo qua neu khong muon sua)
+  ID moi:   Ten moi:   Dia chi moi:   Suc chua moi: Cap nhat xong!
+[Canh bao] Kho W01 dang vuot suc chua (12.5 > 5)!
+
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
+===========================================================
+Nhap lua chon (0-13): ID      Ten kho             Dia chi         Suc chua  
+------------------------------------------------------
+W01     North Hub           Hanoi           5         
+W02     Central Hub         Da Nang         700       
+W03     South Hub           HCMC            1500      
+
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
+===========================================================
+Nhap lua chon (0-13): ID      Ten kho             So van don  Tong khoi luong   Suc chua    % day
+------------------------------------------------------------------------
+W01     North Hub           1           12.50             5           250.0%
+W02     Central Hub         1           7.20              700         1.0%
+W03     South Hub           1           18.00             1500        1.2%
+
+========== HE THONG QUAN LY VAN CHUYEN KHO HANG ===========
+  1.  Liet ke danh sach kho hang
+  2.  Them kho hang moi
+  3.  Tim kho hang theo ID
+  4.  Cap nhat kho hang
+  5.  Luu kho hang vao warehouses.txt
+  6.  Liet ke van don theo ten kho
+  7.  Tim van don theo ten kho (gan dung)
+  8.  Them van don moi
+  9.  Xoa van don theo ID
+ 10.  Cap nhat van don theo ID
+ 11.  Luu van don vao shipments.txt
+ 12.  Thong ke theo tung kho (mo rong)
+ 13.  Tim van don theo trackingCode (mo rong)
+  0.  Thoat chuong trinh
+===========================================================
+Nhap lua chon (0-13): Thoat chuong trinh.

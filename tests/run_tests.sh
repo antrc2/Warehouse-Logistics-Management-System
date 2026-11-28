@@ -43,4 +43,21 @@ reset
 cp "$T/bad_warehouses.txt" "$SB/warehouses.txt"
 cp "$T/bad_shipments.txt"  "$SB/shipments.txt"
 run t12b
+
+# ================= KICH BAN BO SUNG (13-20) =================
+reset; run t13                      # Test 13: gia tri bien (capacity 1, weight 0, weight = capacity)
+reset; run t14                      # Test 14: dinh dang so (dau phay, chu, 0.001, 1e2)
+reset; run t15                      # Test 15: khoang trang thua dau/cuoi chuoi
+reset; run t16                      # Test 16: doi kho cho van don + tu choi khi vuot suc chua
+# Test 17: du lieu rong - luu danh sach rong
+rm -rf "$SB"; mkdir -p "$SB"; cp "$ROOT/ShipmentPrj.exe" "$SB/"
+: > "$SB/warehouses.txt"; : > "$SB/shipments.txt"
+run t17
+# Test 18: dong trong trong file + shipment trung ID
+reset
+cp "$T/blank_warehouses.txt" "$SB/warehouses.txt"
+cp "$T/dup_shipments.txt"    "$SB/shipments.txt"
+run t18
+reset; run t19                      # Test 19: menu nhap so am / so lon / chu
+reset; run t20                      # Test 20: sua capacity xuong duoi tong khoi luong
 echo "DONE - xem log trong tests/*.log"
